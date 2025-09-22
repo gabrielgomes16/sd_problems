@@ -1,0 +1,45 @@
+Em 1976, o "Teorema das Quatro Cores do Mapa" foi provado com a ajuda de um computador. Esse teorema afirma que qualquer mapa pode ser colorido usando 
+apenas quatro cores, de forma que nenhuma região tenha a mesma cor que uma região vizinha.
+
+Aqui, você deve resolver um problema semelhante, porém mais simples. Você deve decidir se um determinado grafo conexo arbitrário pode ser bicolorido. Ou seja, se é 
+possível atribuir cores (de uma paleta de duas cores) aos nós de tal maneira que nenhum par de nós adjacentes tenha a mesma cor. Para simplificar o problema, você pode 
+assumir:
+
+    -Nenhum nó terá uma aresta conectando-o a si mesmo.
+    -O grafo é não direcionado. Ou seja, se um nó a estiver conectado a um nó b, você deve assumir que b também está conectado a a.
+    -O grafo será fortemente conexo. Ou seja, existirá pelo menos um caminho de qualquer nó para qualquer outro nó.
+
+------------------------------Especificação de entrada e saída---------------------------
+
+Entrada:
+
+    Cada caso de teste começa com uma linha contendo o número n (1 < n < 200) de nós diferentes. A segunda linha contém o número de arestas l. Depois disso, seguem l 
+    linhas, cada uma contendo dois números que especificam uma aresta entre os dois nós que representam. Um nó no grafo será rotulado com um número a (0 ≤ a < n).
+
+Saída:
+
+    Você deve decidir se o grafo informado pode ser bicolorido ou não, e imprimir isso como mostrado abaixo.
+
+----------------------------------------- EXEMPLO -----------------------------------------
+Entrada                        |Entrada 
+3                              |3
+3                              |2
+0 1                            |0 1
+1 2                            |1 2
+2 0                            |
+                               |
+Saída                          |Saída
+NAO E BICOLORIDO.              |BICOLORIDO.
+
+----------------------------------------- OBSERVAÇÕES -----------------------------------------
+Você deve implemetar (corretamente) um TAD de Grafos.
+
+O código principal deve ser entregue em um arquivo separado (ex. main.c) dos TADs.
+Nos TADs, a interface e a implementação também devem estar em arquivos separados (ex. nomeTAD.c e nomeTAD.h).
+
+O Trabalho deverá ser entregue comentado e com a indentação correta.
+
+Você deve alocar (malloc) apenas o espaço necessário para resolver o problema.
+
+Você deve desalocar (free) todo o espaço alocado dinamicamente.
+

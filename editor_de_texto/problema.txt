@@ -1,0 +1,63 @@
+----------------------------------------- PROBLEMA 1 -----------------------------------------
+
+Mussum é um sagaz filósofo que ama pensar na vida. Ele anda muito empenhado na escrita de seu novo livro de suspense: "O segredis de Cacilds".
+
+Para escrevê-lo, Mussum está usando o super mega blaster Editor de Texto Judits. O editor fornece alguns comandos/funcionalidades interessantes:
+
+INVERTER: inverte o texto digitado, por exemplo:
+    O sapo nao lava o pe
+    INVERTER
+    ep o aval oan poas O
+
+SUBSTITUIR a b: substitui o caracter a por b, por exemplo:
+    O sapo nao lava o pe
+    SUBSTITUIR o X
+    O sapX naX lava X pe
+
+Mussum tem um problema: seu teclado não está funcionando 100% corretamente. Às vezes, ao digitar um longo texto, o teclado "pressiona", por conta própria, as teclas 
+home (posiciona o cursor no começo do texto) e end (posiciona o cursor no final do texto), que pode bagunçar a escrita.
+
+Como Mussum fica muito focado em sua escrita, ele só olha para a tela ao terminar de digitar o texto.
+
+Seu objetivo é imprimir o texto digitado por Mussum.
+
+É obrigatório o uso de Listas Ligadas.
+
+----------------------------------------- ENTRADA E SAÍDA -----------------------------------------
+Entrada
+    A entrada se inicia com o texto digitado (tamanho máximo 10.000 caracteres). Considere que todo o texto estará em uma única linha e que os caracteres '[' e ']' 
+    correspondem, respectivamente, às teclas "home" e "end" pressionadas automaticamente pelo teclado quebrado. O caracter $ marca o final do texto.
+
+    Logo após a leitura do texto, alguns comandos do editor podem ser executados. O comando FIM marca o final da leitura da entrada.
+
+Saída
+    Para cada caso de teste da entrada seu programa deve imprimir o texto digitado por Mussum.
+
+----------------------------------------- EXEMPLO -----------------------------------------
+Entrada                        |Entrada 
+    O sapo na[o lava o p]e$    |    O sapo [nao la]va o pe$    
+    FIM                        |    SUBSTITUIR a u
+                               |    SUBSTITUIR p X 
+                               |    INVERTER
+                               |    FIM
+                               |
+Saída                          |Saída
+    o lava o pO sapo nae       |    eX o uv oXus Oul oun
+
+----------------------------------------- OBSERVAÇÕES -----------------------------------------
+
+Você deve implemetar (corretamente) um TAD de listas ligadas.
+
+O código principal deve ser entregue em um arquivo separado (ex. main.c) do TAD.
+No TAD, a interface e a implementação também devem estar em arquivos separados (ex. nomeTAD.c e nomeTAD.h).
+
+Você deve resolver o problema utilizando listas ligadas.
+
+Para inverter a lista, você pode apenas manipular os ponteiros da lista, isto é, não pode criar/remover nós, ou modificar os dados dos nós da lista.
+
+Você deve alocar (malloc) apenas o espaço necessário para resolver o problema.
+
+Você deve desalocar (free) todo o espaço alocado dinamicamente.
+
+
+

@@ -1,0 +1,85 @@
+O objetivo deste trabaho é a implementação de uma pequena base de dados de alunos contendo nome e número de Registro do Aluno (RA). Apesar de o RA ser usado
+primariamente como chave para identificação no mundo real, nesse exemplo a chave primária para as operações será o nome do aluno.
+
+A implementação deverá usar uma tabela de espalhamento com encadeamento (hash with chaining). Dentro de cada lista, as entradas de alunos deverão estar em ordem
+crescente de nome, usando a ordem a comparação lexicográfica (a mesma dada pela função strcmp). A função de hash usada para todos alunos deverá ser o XOR bit-a-bit
+(inclui espaços) dos caracteres do nome do aluno módulo 13 (o tamanho da tabela de hash).
+
+Digamos, por exemplo, que a pessoa se chama "Lucas". Em binário (tipo char):
+
+L = 01001100
+u = 01110101
+c = 01100011
+a = 01100001
+s = 01110011
+
+O XOR bit a bit de todas letras será 01001000. Em inteiro (sem sinal), temos 72. 72 mod 13 = 7. Portanto "Lucas" ficará na posição 7 da tabela Hash.
+
+-------------------------------Especificação de entrada e saída--------------------------------------------------------------------------------------
+Os comandos disponibilizados pelo programa são:
+
+insere 999999 "Fulano de Tal"
+
+Insere o aluno com RA 999999 e nome Fulano de Tal (não inclui aspas). Imprime operação na saída. Avisa se é nome repetido.
+
+remove "Fulano de Tal"
+
+Remove o aluno com nome Fulano de Tal. Imprime operação na saída. Avisa se nome é inexistente.
+
+consulta "Fulano de Tal"
+
+Realiza uma consulta, buscando pelo aluno de nome Fulano de Tal. Imprime operação na saída. Imprime RA e nome consultado ou avisa se nome é inexistente.
+
+imprime
+
+Imprime a tabela de espalhamento. Escreve a quantidade de alunos na tabela. Depois imprime a lista de RAs e nomes e a posição de cada um deles na tabela, entre parênteses.
+
+Para certificar-se do formato de saída, verifique os arquivos de teste. Cuidado com as quebras de linha extras para função imprime.
+
+----------------------------------------- EXEMPLO -----------------------------------------
+Entrada                             |Entrada                                
+insere 996677 "Fulano de Tal"       |insere 996677 "Fulano de Tal"
+insere 996677 "Fulano de Tal"       |insere 996677 "Fulano de Tal"
+imprime                             |imprime
+consulta "Fulano de Tal"            |consulta "Fulano de Tal"
+consulta "Maria da Silva"           |consulta "Maria da Silva"
+consulta "abc"                      |consulta "abc"
+remove "Fulano de Tal"              |remove "Fulano de Tal"
+remove "Fulano"                     |remove "Fulano"
+imprime                             |sair
+sair                                |
+                                    |
+Saida                               |Saida
+Insere: 996677 "Fulano de Tal"      |Insere: 996677 "Fulano de Tal"
+Insere: 996677 "Fulano de Tal"      |Insere: 996677 "Fulano de Tal"
+Nome repetido: "Fulano de Tal"      |Nome repetido: "Fulano de Tal"
+                                    |
+Imprime Tabela: 1 aluno(s):         |Imprime Tabela: 1 aluno(s):
+(12) 996677 "Fulano de Tal"         |(12) 996677 "Fulano de Tal"
+                                    |
+Consulta: "Fulano de Tal"           |Consulta: "Fulano de Tal"
+996677 "Fulano de Tal"              |996677 "Fulano de Tal"
+Consulta: "Maria da Silva"          |Consulta: "Maria da Silva"
+Nome inexistente: "Maria da Silva"  |Nome inexistente: "Maria da Silva"
+Consulta: "abc"                     |Consulta: "abc"
+Nome inexistente: "abc"             |Nome inexistente: "abc"
+Remove: "Fulano de Tal"             |Remove: "Fulano de Tal"
+Remove: "Fulano"                    |Remove: "Fulano"
+Nome inexistente: "Fulano"          |Nome inexistente: "Fulano"
+                                    |
+Imprime Tabela: 0 aluno(s):         |Imprime Tabela: 0 aluno(s):
+                                    |
+----------------------------------------- OBSERVAÇÕES -----------------------------------------
+Você deve implemetar (corretamente) um TAD de Tabela Hash.
+
+Você deve utilizar uma Listas ligadas (em um TAD separado) para tratar colisões na tabela Hash grafo.
+
+O código principal deve ser entregue em um arquivo separado (ex. main.c) dos TADs.
+Nos TADs, a interface e a implementação também devem estar em arquivos separados (ex. nomeTAD.c e nomeTAD.h).
+
+O Trabalho deverá ser entregue comentado e com a indentação correta.
+
+Você deve alocar (malloc) apenas o espaço necessário para resolver o problema.
+
+Você deve desalocar (free) todo o espaço alocado dinamicamente.
+
